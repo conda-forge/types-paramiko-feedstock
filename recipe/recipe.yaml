@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "5.1.0.20261125"
+  version: "5.1.0.20261226"
 
 package:
   name: types-paramiko
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/t/types-paramiko/types_paramiko-${{ version }}.tar.gz
-  sha256: 14ef84268446191dcbae130389fc8a1cd00fa13ec1c284e7a4d16ce7f18e7ec8
+  sha256: 21d71f77f9e111b46642ad9627536338f2e4e685410481458eba1843a8f0187c
 
 build:
   number: 0
