@@ -2,42 +2,55 @@
 schema_version: 1
 
 context:
-  version: "5.1.0.20261125"
+  version: "5.1.0.20261226"
+  cryptography_min: "47.0.0"
 
 package:
   name: types-paramiko
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/t/types-paramiko/types_paramiko-${{ version }}.tar.gz
-  sha256: 14ef84268446191dcbae130389fc8a1cd00fa13ec1c284e7a4d16ce7f18e7ec8
+  url: https://files.pythonhosted.org/packages/source/t/types-paramiko/types_paramiko-${{ version }}.tar.gz
+  sha256: 21d71f77f9e111b46642ad9627536338f2e4e685410481458eba1843a8f0187c
 
 build:
   number: 0
   noarch: python
   script:
-    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check --check-build-dependencies
 
 requirements:
   host:
     - pip
     - python ${{ python_min }}.*
-    - setuptools
+    - setuptools >=82.0.1
   run:
-    - cryptography >=37.0.0
+    - cryptography >=${{ cryptography_min }}
     - python >=${{ python_min }}
 
 tests:
   - package_contents:
+      strict: true
       site_packages:
-        - paramiko-stubs/__init__.pyi
+        - paramiko-stubs/*.{pyi,toml,typed}
+        - types_paramiko-${{ version }}.dist-info/**
   - python:
       imports: []
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - ${{ python_check_max }}.*
+  - requirements:
+      run:
+        - cryptography ${{ cryptography_min }}.*
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - pip check
 
 about:
-  homepage: https://github.com/python/typeshed
+  homepage: https://pypi.org/project/types-paramiko
+  repository: https://github.com/python/typeshed/tree/main/stubs/paramiko
   summary: Typing stubs for paramiko
   license: Apache-2.0 AND MIT
   license_file: LICENSE
